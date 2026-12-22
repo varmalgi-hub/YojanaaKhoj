@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Yojana Khoj</title>
+<meta name="claude:search" content="Yojana Khoj, a government scheme and scholarship finder for Karnataka in English, Hindi and Kannada. Answer a few questions to see which schemes may match and how to apply.">
+<style>
+:root{--bg:#fff;--fg:#132440;--nav:#13315c;--line:#c9d3e3;--sf:#c96a0a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1829;--fg:#e8eef8;--nav:#1d4478;--line:#34486b;--sf:#f0a044}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+header{background:var(--nav);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;border-bottom:4px solid var(--sf);align-items:center}header b{font-size:22px;margin-right:auto}
+main{max-width:760px;margin:auto;padding:16px}
+button,select,input{font:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+button{cursor:pointer}.p{background:var(--nav);color:#fff}
+label{display:block;margin:12px 0}label select,label input[type=number]{display:block;width:100%;box-sizing:border-box}
+article{border-left:5px solid var(--sf);border-bottom:1px solid var(--line);padding:4px 12px 14px;margin:14px 0}
+small{display:block;opacity:.8}a{color:var(--sf);overflow-wrap:anywhere}
+</style></head><body><header><b>Yojana Khoj</b><span id="nav"></span></header><main id="m"></main>
+<script>
+const L=['en','hi','kn'];
+const T={
+tag:['Find government schemes you may be eligible for','सरकारी योजनाएँ खोजें जिनके लिए आप पात्र हो सकते हैं','ನೀವು ಅರ್ಹರಾಗಬಹುದಾದ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ'],
+how:['Answer a few questions about yourself. We check them against Central and Karnataka scheme rules and show how to apply.','अपने बारे में कुछ सवालों के जवाब दें। हम केंद्र और कर्नाटक की योजनाओं के नियमों से मिलान करके आवेदन का तरीका बताते हैं।','ನಿಮ್ಮ ಬಗ್ಗೆ ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕದ ಯೋಜನೆಗಳ ನಿಯಮಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ, ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ ತೋರಿಸುತ್ತೇವೆ.'],
+find:['Find my schemes','मेरी योजनाएँ खोजें','ನನ್ನ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ'],
+all:['All schemes','सभी योजनाएँ','ಎಲ್ಲಾ ಯೋಜನೆಗಳು'],
+saved:['Saved','सहेजी गई','ಉಳಿಸಿದವು'],save:['Save / remove','सहेजें / हटाएँ','ಉಳಿಸಿ / ತೆಗೆಯಿರಿ'],
+you:['I am (choose all that apply)','मैं हूँ (सभी लागू चुनें)','ನಾನು (ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಆರಿಸಿ)'],
+student:['Student','विद्यार्थी','ವಿದ್ಯಾರ್ಥಿ'],farmer:['Farmer','किसान','ರೈತ'],worker:['Employee','कर्मचारी','ಉದ್ಯೋಗಿ'],self:['Self-employed','स्वरोज़गार','ಸ್ವಯಂ ಉದ್ಯೋಗಿ'],unemp:['Unemployed','बेरोज़गार','ನಿರುದ್ಯೋಗಿ'],other:['Other','अन्य','ಇತರೆ'],
+res:['I live in Karnataka','मैं कर्नाटक में रहता/रहती हूँ','ನಾನು ಕರ್ನಾಟಕದ ನಿವಾಸಿ'],
+age:['Age','आयु','ವಯಸ್ಸು'],gender:['Gender','लिंग','ಲಿಂಗ'],female:['Female','महिला','ಮಹಿಳೆ'],male:['Male','पुरुष','ಪುರುಷ'],
+income:['Annual family income (₹)','वार्षिक पारिवारिक आय (₹)','ವಾರ್ಷಿಕ ಕುಟುಂಬ ಆದಾಯ (₹)'],
+social:['Social category','सामाजिक वर्ग','ಸಾಮಾಜಿಕ ವರ್ಗ'],GEN:['General','सामान्य','ಸಾಮಾನ್ಯ'],
+minority:['Notified minority community','अधिसूचित अल्पसंख्यक','ಅಧಿಸೂಚಿತ ಅಲ್ಪಸಂಖ್ಯಾತ'],
+disab:['Disability of 40% or more','40% या अधिक दिव्यांगता','40% ಅಥವಾ ಹೆಚ್ಚಿನ ಅಂಗವೈಕಲ್ಯ'],
+level:['Studying in','पढ़ाई का स्तर','ಓದುತ್ತಿರುವ ಹಂತ'],school:['Class 9–10','कक्षा 9–10','9–10ನೇ ತರಗತಿ'],puc:['PUC / ITI / Diploma','पीयूसी / आईटीआई / डिप्लोमा','ಪಿಯುಸಿ / ಐಟಿಐ / ಡಿಪ್ಲೊಮಾ'],ug:['Degree (UG)','स्नातक','ಪದವಿ'],pg:['Postgraduate','स्नातकोत्तर','ಸ್ನಾತಕೋತ್ತರ'],low:['Class 8 or below','कक्षा 8 या नीचे','8ನೇ ತರಗತಿ ಅಥವಾ ಕೆಳಗೆ'],
+marks:['Previous exam marks (%)','पिछली परीक्षा के अंक (%)','ಹಿಂದಿನ ಪರೀಕ್ಷೆಯ ಅಂಕಗಳು (%)'],
+tech:['AICTE-approved technical degree or diploma','AICTE मान्य तकनीकी डिग्री या डिप्लोमा','AICTE ಅನುಮೋದಿತ ತಾಂತ್ರಿಕ ಪದವಿ ಅಥವಾ ಡಿಪ್ಲೊಮಾ'],
+land:['Family owns farmland','परिवार के पास खेती की ज़मीन है','ಕುಟುಂಬಕ್ಕೆ ಕೃಷಿ ಭೂಮಿ ಇದೆ'],
+head:['Woman head of family on ration card','राशन कार्ड में महिला मुखिया','ಪಡಿತರ ಚೀಟಿಯಲ್ಲಿ ಮಹಿಳಾ ಯಜಮಾನಿ'],
+tax:['Anyone in family pays income tax or GST','परिवार में कोई आयकर या GST देता है','ಕುಟುಂಬದಲ್ಲಿ ಯಾರಾದರೂ ಆದಾಯ ತೆರಿಗೆ/GST ಪಾವತಿಸುತ್ತಾರೆ'],
+grad:['Passed degree/diploma, no job for 6 months or more','डिग्री/डिप्लोमा के बाद 6 महीने से बेरोज़गार','ಪದವಿ/ಡಿಪ್ಲೊಮಾ ನಂತರ 6 ತಿಂಗಳಿಂದ ಉದ್ಯೋಗವಿಲ್ಲ'],
+yes:['Yes','हाँ','ಹೌದು'],no:['No','नहीं','ಇಲ್ಲ'],skip:['Not sure','पता नहीं','ಗೊತ್ತಿಲ್ಲ'],
+show:['Show results','परिणाम देखें','ಫಲಿತಾಂಶ ನೋಡಿ'],reset:['Reset','रीसेट','ಮರುಹೊಂದಿಸಿ'],edit:['Edit answers','उत्तर बदलें','ಉತ್ತರ ಬದಲಿಸಿ'],back:['Back','वापस','ಹಿಂದೆ'],
+err:['Choose at least one option and enter a valid age.','कम से कम एक विकल्प चुनें और सही आयु भरें।','ಕನಿಷ್ಠ ಒಂದು ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ಸರಿಯಾದ ವಯಸ್ಸು ನಮೂದಿಸಿ.'],
+s2:['Likely eligible','संभवतः पात्र','ಅರ್ಹರಾಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು'],s1:['Possibly eligible: please verify','शायद पात्र: पुष्टि करें','ಅರ್ಹರಾಗಬಹುದು: ಪರಿಶೀಲಿಸಿ'],s0:['Not matching','मेल नहीं','ಹೊಂದುವುದಿಲ್ಲ'],
+search:['Search by name','नाम से खोजें','ಹೆಸರಿನಿಂದ ಹುಡುಕಿ'],none:['No schemes found.','कोई योजना नहीं मिली।','ಯಾವುದೇ ಯೋಜನೆ ಸಿಗಲಿಲ್ಲ.'],
+C:['Central Government','केंद्र सरकार','ಕೇಂದ್ರ ಸರ್ಕಾರ'],K:['Karnataka Government','कर्नाटक सरकार','ಕರ್ನಾಟಕ ಸರ್ಕಾರ'],
+edu:['Education','शिक्षा','ಶಿಕ್ಷಣ'],agri:['Agriculture','कृषि','ಕೃಷಿ'],women:['Women','महिला कल्याण','ಮಹಿಳಾ ಕಲ್ಯಾಣ'],pen:['Pension','पेंशन','ಪಿಂಚಣಿ'],emp:['Employment','रोज़गार','ಉದ್ಯೋಗ'],health:['Health','स्वास्थ्य','ಆರೋಗ್ಯ'],home:['Household','घरेलू सहायता','ಗೃಹ ನೆರವು'],
+crit:['Eligibility checked','जाँची गई पात्रता','ಪರಿಶೀಲಿಸಿದ ಅರ್ಹತೆ'],docs:['Usual documents (confirm officially)','सामान्य दस्तावेज़ (पुष्टि करें)','ಸಾಮಾನ್ಯ ದಾಖಲೆಗಳು (ಖಚಿತಪಡಿಸಿ)'],
+dl:['ID proof, address proof, bank passbook','पहचान, पता प्रमाण, बैंक पासबुक','ಗುರುತು, ವಿಳಾಸ ಪುರಾವೆ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್'],
+steps:['1. Read the rules on the official site. 2. Keep documents ready. 3. Apply online there, or visit the office. 4. Note your application number.','1. आधिकारिक साइट पर नियम पढ़ें। 2. दस्तावेज़ तैयार रखें। 3. ऑनलाइन आवेदन करें या कार्यालय जाएँ। 4. आवेदन संख्या लिखें।','1. ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ನಿಯಮ ಓದಿ. 2. ದಾಖಲೆಗಳನ್ನು ಸಿದ್ಧವಿಡಿ. 3. ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ಅಥವಾ ಕಚೇರಿಗೆ ಹೋಗಿ. 4. ಅರ್ಜಿ ಸಂಖ್ಯೆ ಬರೆದಿಡಿ.'],
+site:['Official website','आधिकारिक वेबसाइट','ಅಧಿಕೃತ ಜಾಲತಾಣ'],
+last:['Reported last date','बताई गई अंतिम तिथि','ವರದಿಯಾದ ಕೊನೆಯ ದಿನಾಂಕ'],nod:['Deadline / status: confirm on the official site','अंतिम तिथि / स्थिति आधिकारिक साइट पर देखें','ಕೊನೆಯ ದಿನಾಂಕ / ಸ್ಥಿತಿಯನ್ನು ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಖಚಿತಪಡಿಸಿ'],
+ver:['Verification Required: not yet confirmed on an official page','सत्यापन आवश्यक: आधिकारिक पृष्ठ से पुष्टि बाकी','ಪರಿಶೀಲನೆ ಅಗತ್ಯ: ಅಧಿಕೃತ ಪುಟದಿಂದ ಇನ್ನೂ ಖಚಿತವಾಗಿಲ್ಲ'],
+disc:['Results are indicative and do not guarantee eligibility, approval or benefits. Rules, dates and documents can change. Verify with the official website or department before applying.','परिणाम केवल संकेत हैं; पात्रता, स्वीकृति या लाभ की गारंटी नहीं। नियम, तिथियाँ और दस्तावेज़ बदल सकते हैं। आवेदन से पहले आधिकारिक वेबसाइट या विभाग से पुष्टि करें।','ಫಲಿತಾಂಶಗಳು ಸೂಚಕ ಮಾತ್ರ; ಅರ್ಹತೆ, ಅನುಮೋದನೆ ಅಥವಾ ಸೌಲಭ್ಯದ ಖಾತರಿಯಲ್ಲ. ನಿಯಮ, ದಿನಾಂಕ, ದಾಖಲೆಗಳು ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತವಾಗಿ ಖಚಿತಪಡಿಸಿ.']};
+const SSP='https://ssp.karnataka.gov.in',SEVA='https://sevasindhugs.karnataka.gov.in',NSP='https://scholarships.gov.in';
+const st=['has','student'],w=['eq','gender','female'],post=['in','level',['puc','ug','pg']],inc=v=>['max','income',v],soc=v=>['in','social',v],notax=['eq','tax','no'];
+/* [gov, category, url, department, rules, names, benefits, deadline] */
+const S=[
+['K','edu',SSP,'Social Welfare',[st,post,soc(['SC']),inc(250000)],['SC Post-Matric Scholarship','एससी पोस्ट-मैट्रिक छात्रवृत्ति','ಎಸ್‌ಸಿ ಮೆಟ್ರಿಕ್ ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ'],['Fees and maintenance support','शुल्क और भरण-पोषण सहायता','ಶುಲ್ಕ ಮತ್ತು ನಿರ್ವಹಣಾ ನೆರವು'],'31-01-2027'],
+['K','edu',SSP,'Tribal Welfare',[st,post,soc(['ST']),inc(250000)],['ST Post-Matric Scholarship','एसटी पोस्ट-मैट्रिक छात्रवृत्ति','ಎಸ್‌ಟಿ ಮೆಟ್ರಿಕ್ ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ'],['Fees and maintenance support','शुल्क और भरण-पोषण सहायता','ಶುಲ್ಕ ಮತ್ತು ನಿರ್ವಹಣಾ ನೆರವು'],'31-12-2026'],
+['K','edu',SSP,'Backward Classes Welfare',[st,post,soc(['OBC']),inc(250000),['soft','income',100000]],['OBC Post-Matric Scholarship','ओबीसी पोस्ट-मैट्रिक छात्रवृत्ति','ಒಬಿಸಿ ಮೆಟ್ರಿಕ್ ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ'],['Study support; limit varies by OBC group','पढ़ाई में सहायता; सीमा वर्ग अनुसार','ಶಿಕ್ಷಣ ನೆರವು; ಮಿತಿ ಪ್ರವರ್ಗದಂತೆ'],'31-12-2026 (?)'],
+['K','edu',SSP,'Minority Welfare',[st,post,['eq','minority','yes'],inc(250000)],['Minority Post-Matric Scholarship','अल्पसंख्यक पोस्ट-मैट्रिक छात्रवृत्ति','ಅಲ್ಪಸಂಖ್ಯಾತರ ವಿದ್ಯಾರ್ಥಿವೇತನ'],['Study support','पढ़ाई में सहायता','ಶಿಕ್ಷಣ ನೆರವು'],'30-12-2026'],
+['K','edu',SSP,'Social / Tribal Welfare',[st,['in','level',['school']],soc(['SC','ST']),inc(250000)],['SC/ST Pre-Matric (Class 9–10)','एससी/एसटी प्री-मैट्रिक (9–10)','ಎಸ್‌ಸಿ/ಎಸ್‌ಟಿ ಮೆಟ್ರಿಕ್ ಪೂರ್ವ (9–10)'],['School study support','स्कूली पढ़ाई में सहायता','ಶಾಲಾ ಶಿಕ್ಷಣ ನೆರವು'],'31-12-2026'],
+['C','edu',NSP,'Department of Higher Education, GoI',[st,['in','level',['ug','pg']],inc(450000),['min','marks',80]],['PM-USP Central Sector Scholarship','पीएम-यूएसपी केंद्रीय छात्रवृत्ति','ಪಿಎಂ-ಯುಎಸ್‌ಪಿ ಕೇಂದ್ರ ವಿದ್ಯಾರ್ಥಿವೇತನ'],['Merit aid; needs top 20 percentile in Class 12','मेधा सहायता; 12वीं में शीर्ष 20 पर्सेंटाइल','ಪ್ರತಿಭಾ ನೆರವು; 12ನೇ ತರಗತಿಯಲ್ಲಿ ಮೇಲಿನ 20 ಪರ್ಸೆಂಟೈಲ್']],
+['C','edu',NSP,'AICTE',[st,w,['eq','tech','yes'],inc(800000)],['AICTE Pragati (girl students)','एआईसीटीई प्रगति (छात्राएँ)','ಎಐಸಿಟಿಇ ಪ್ರಗತಿ (ವಿದ್ಯಾರ್ಥಿನಿಯರು)'],['₹50,000 a year','₹50,000 प्रति वर्ष','ವರ್ಷಕ್ಕೆ ₹50,000']],
+['C','agri','https://pmkisan.gov.in','Ministry of Agriculture',[['has','farmer'],['eq','land','yes'],notax],['PM-KISAN','पीएम-किसान','ಪಿಎಂ-ಕಿಸಾನ್'],['₹6,000 a year','₹6,000 प्रति वर्ष','ವರ್ಷಕ್ಕೆ ₹6,000']],
+['K','women',SEVA,'Women and Child Development',[w,['eq','head','yes'],notax],['Gruha Lakshmi','गृह लक्ष्मी','ಗೃಹ ಲಕ್ಷ್ಮಿ'],['₹2,000 a month','₹2,000 प्रति माह','ತಿಂಗಳಿಗೆ ₹2,000']],
+['K','women','https://sevasindhu.karnataka.gov.in','Transport',[w],['Shakti','शक्ति','ಶಕ್ತಿ'],['Free travel on eligible state buses','पात्र सरकारी बसों में मुफ़्त यात्रा','ಅರ್ಹ ಸರ್ಕಾರಿ ಬಸ್‌ಗಳಲ್ಲಿ ಉಚಿತ ಪ್ರಯಾಣ']],
+['K','home',SEVA,'Energy',[],['Gruha Jyothi','गृह ज्योति','ಗೃಹ ಜ್ಯೋತಿ'],['Free home electricity up to 200 units, subject to usage rules','200 यूनिट तक मुफ़्त बिजली, खपत नियम लागू','200 ಯೂನಿಟ್‌ವರೆಗೆ ಉಚಿತ ವಿದ್ಯುತ್, ಬಳಕೆ ನಿಯಮ ಅನ್ವಯ']],
+['K','emp',SEVA,'Skill Development',[['has','unemp'],['eq','grad','yes']],['Yuva Nidhi','युवा निधि','ಯುವ ನಿಧಿ'],['₹3,000 (degree) or ₹1,500 (diploma) a month, up to 2 years','₹3,000 (डिग्री) / ₹1,500 (डिप्लोमा) मासिक, 2 साल तक','ತಿಂಗಳಿಗೆ ₹3,000 (ಪದವಿ) / ₹1,500 (ಡಿಪ್ಲೊಮಾ), 2 ವರ್ಷದವರೆಗೆ']],
+['C','health','https://beneficiary.nha.gov.in','National Health Authority',[['min','age',70]],['Ayushman Vay Vandana (70+)','आयुष्मान वय वंदना (70+)','ಆಯುಷ್ಮಾನ್ ವಯ ವಂದನಾ (70+)'],['Health cover up to ₹5 lakh','₹5 लाख तक स्वास्थ्य कवर','₹5 ಲಕ್ಷದವರೆಗೆ ಆರೋಗ್ಯ ರಕ್ಷೆ']],
+['C','pen','https://nsap.nic.in','Rural Development / State Revenue',[['min','age',60],['soft','income',0]],['Old Age Pension (IGNOAPS)','वृद्धावस्था पेंशन','ವೃದ್ಧಾಪ್ಯ ವೇತನ'],['Monthly pension for BPL seniors','बीपीएल बुज़ुर्गों को मासिक पेंशन','ಬಿಪಿಎಲ್ ಹಿರಿಯರಿಗೆ ಮಾಸಿಕ ಪಿಂಚಣಿ']],
+['K','pen','https://nadakacheri.karnataka.gov.in','Revenue (Nadakacheri)',[['eq','disab','yes'],['soft','income',0]],['Disability Pension','दिव्यांग पेंशन','ಅಂಗವಿಕಲ ವೇತನ'],['Monthly pension; income rules apply','मासिक पेंशन; आय नियम लागू','ಮಾಸಿಕ ಪಿಂಚಣಿ; ಆದಾಯ ನಿಯಮ ಅನ್ವಯ']]];
+const get=(s,k,d)=>{try{return JSON.parse(s.getItem(k))??d}catch{return d}},put=(s,k,v)=>{try{s.setItem(k,JSON.stringify(v))}catch{}};
+let l=get(sessionStorage,'l',0),A={cats:[]},view='home',from='all',cur=0,q='',f='',marks=get(localStorage,'b',[]);
+const t=k=>T[k]?T[k][l]:k;
+/* Engine: 0 fail, 1 unknown, 2 pass */
+function test([op,k,v]){if(op=='has')return A.cats.includes(k)?2:0;const x=A[k];if(x===undefined||x==='')return 1;if(op=='eq')return x==v?2:0;if(op=='in')return v.includes(x)?2:0;if(op=='max')return +x<=v?2:0;if(op=='min')return +x>=v?2:0;return +x<=v?2:1}
+const match=s=>Math.min(2,test(['eq','res','yes']),...s[4].map(test));
+const crit=([op,k,v])=>op=='has'?t(k):op=='eq'?t(k)+': '+t(v):op=='in'?t(k)+': '+v.map(t).join(' / '):t(k)+(op=='min'?' ≥ '+v:op=='max'?' ≤ '+v:'');
+const btn=(a,x,c='')=>`<button class="${c}" data-a="${a}">${x}</button> `;
+const card=i=>{const s=S[i];return `<article><h3>${s[5][l]}</h3><small>${t(s[0])}, ${t(s[1])}</small>${view=='res'?`<b>${t('s'+match(s))}</b>`:''}<p>${s[6][l]}</p>${btn('open:'+i,s[5][l]+' ›')}${btn('mark:'+i,(marks.includes(i)?'★ ':'☆ ')+t('save'))}</article>`};
+const sel=(k,o)=>`<label>${t(k)}<select name="${k}">${['',...o].map(v=>`<option value="${v}" ${A[k]==v?'selected':''}>${t(v||'skip')}</option>`).join('')}</select></label>`;
+const num=k=>`<label>${t(k)}<input type="number" min="0" name="${k}" value="${A[k]??''}"></label>`,yn=k=>sel(k,['yes','no']);
+function list(){const ids=S.map((s,i)=>i).filter(i=>{const s=S[i];return (view!='saved'||marks.includes(i))&&(view!='res'||match(s))&&(!f||s[0]==f||s[1]==f)&&s[5].join(' ').toLowerCase().includes(q.toLowerCase())});
+ids.sort((a,b)=>view=='res'?match(S[b])-match(S[a]):S[a][5][l].localeCompare(S[b][5][l]));
+document.getElementById('list').innerHTML=ids.map(card).join('')||t('none')}
+function draw(){document.documentElement.lang=L[l];
+nav.innerHTML=`<select id="lang" aria-label="Language">${['English','हिन्दी','ಕನ್ನಡ'].map((n,i)=>`<option value="${i}" ${i==l?'selected':''}>${n}</option>`).join('')}</select> ${btn('home','⌂')}${btn('all',t('all'))}${btn('saved',t('saved'))}`;
+let h='';const c=A.cats;
+if(view=='home')h=`<h1>${t('tag')}</h1><p>${t('how')}</p>${btn('form',t('find'),'p')}`;
+else if(view=='form')h=`<h2>${t('you')}</h2>${['student','farmer','worker','self','unemp','other'].map(k=>`<label><input type="checkbox" name="cats" value="${k}" ${c.includes(k)?'checked':''}> ${t(k)}</label>`).join('')}
+${yn('res')}${num('age')}${sel('gender',['female','male','other'])}${num('income')}${yn('disab')}${yn('tax')}
+${c.includes('student')?sel('level',['low','school','puc','ug','pg'])+sel('social',['SC','ST','OBC','GEN','other'])+yn('minority')+num('marks')+yn('tech'):''}
+${c.includes('farmer')?yn('land'):''}${A.gender=='female'?yn('head'):''}${c.includes('unemp')?yn('grad'):''}
+<p id="e" role="alert"></p>${btn('go',t('show'),'p')}${btn('reset',t('reset'))}`;
+else if(view=='detail'){const s=S[cur];h=`${btn(from,t('back'))}<h2>${s[5][l]}</h2><small>${t(s[0])}, ${t(s[1])}, ${s[3]}</small><p>${s[6][l]}</p><h3>${t('crit')}</h3><ul>${[['eq','res','yes'],...s[4]].map(r=>`<li>${from=='res'?['✗','?','✓'][test(r)]+' ':''}${crit(r)}</li>`).join('')}</ul><h3>${t('docs')}</h3><p>${t('dl')}${s[1]=='edu'?', '+t('marks')+', '+t('income'):''}</p><p>${t('steps')}</p><p>${s[7]?t('last')+': <b>'+s[7]+'</b>':t('nod')}</p><p>${t('site')}: <a href="${s[2]}" target="_blank" rel="noopener">${s[2]}</a></p><p><b>${t('ver')}</b></p>`}
+else{const n=x=>S.filter(s=>match(s)==x).length;h=(view=='res'?`${btn('form',t('edit'))}<h2>${t('s2')}: ${n(2)}<br>${t('s1')}: ${n(1)}</h2>`:`<h2>${t(view)}</h2>`)+`<input id="q" placeholder="${t('search')}" value="${q.replace(/"/g,'&quot;')}"> <select id="f"><option value="">${t('all')}</option>${['C','K','edu','agri','women','pen','emp','health','home'].map(k=>`<option value="${k}" ${f==k?'selected':''}>${t(k)}</option>`).join('')}</select><div id="list"></div>`}
+m.innerHTML=h+`<p><small>${t('disc')}</small></p>`;if(document.getElementById('list'))list()}
+document.onclick=e=>{const d=e.target.dataset.a;if(!d)return;const[a,i]=d.split(':');
+if(a=='mark'){const n=+i;marks=marks.includes(n)?marks.filter(x=>x!=n):[...marks,n];put(localStorage,'b',marks);draw();return}
+if(a=='open'){from=view;cur=+i;view='detail'}
+else if(a=='go'){if(!A.cats.length||!(A.age>0&&A.age<120)){document.getElementById('e').textContent=t('err');return}view='res';q=f=''}
+else if(a=='reset'){A={cats:[]}}else view=a;
+draw();scrollTo(0,0)};
+document.oninput=e=>{const x=e.target;if(x.id=='q'){q=x.value;list()}};
+document.onchange=e=>{const x=e.target;if(x.id=='lang'){l=+x.value;put(sessionStorage,'l',l);draw()}else if(x.id=='f'){f=x.value;list()}else if(x.name=='cats'){A.cats=x.checked?[...A.cats,x.value]:A.cats.filter(v=>v!=x.value);draw()}else if(x.name){A[x.name]=x.value;if(x.name=='gender')draw()}};
+draw();
+</script></body></html>
